@@ -120,6 +120,47 @@
 <article class="project"><p class="category">AI-enabled customer experience</p><h3>AI-enabled IVR planning</h3><p>Led solution and implementation planning with Genesys, Amazon Transcribe and LLM analytics.</p><div class="result">+30% FCR · −25% AHT <span class="qualifier">Target outcomes, not realized results</span></div></article>
 </div>
 </section>
+  <section class="panel" id="leadership-qa">
+  <h2 class="panel-title">Explore My Leadership Experience</h2>
+  <p style="font-size:.85rem;line-height:1.45;margin-bottom:10px;">
+    Questions hiring managers may have about my background and leadership approach.
+  </p>
+
+  <details>
+    <summary>What is the scale of programs you have led?</summary>
+    <p style="font-size:.85rem;margin-top:6px;">
+      Led delivery for a $39M enterprise transformation at Cardinal Health and managed a portfolio
+      of 25+ concurrent initiatives and five global squads in financial services, sustaining
+      95% on-time delivery.
+    </p>
+  </details>
+
+  <details>
+    <summary>What is your experience with enterprise AI?</summary>
+    <p style="font-size:.85rem;margin-top:6px;">
+      Led AI-enabled solution and implementation planning, alongside AI/ML analytics and automation
+      initiatives. Completed MIT Professional Education's Applied Agentic AI program and developed
+      a conceptual program-health and risk intelligence business case.
+    </p>
+  </details>
+
+  <details>
+    <summary>How do you lead complex cross-functional programs?</summary>
+    <p style="font-size:.85rem;margin-top:6px;">
+      Translate strategy into executable roadmaps, align business and technology teams,
+      manage program financials and dependencies, improve risk visibility,
+      and drive decisions through executive governance and delivery checkpoints.
+    </p>
+  </details>
+
+  <details>
+    <summary>What leadership opportunities are you targeting?</summary>
+    <p style="font-size:.85rem;margin-top:6px;">
+      Senior Program Manager, Senior Technical Program Manager, Program Director,
+      and Enterprise AI Transformation Program Manager roles.
+    </p>
+  </details>
+</section>
 </div>
 <div class="column">
 <section class="panel capstone" aria-labelledby="capstone-title">
@@ -130,6 +171,121 @@
 <details><summary>Explore the capstone concept</summary><p>Program data → agentic risk analysis → human-in-the-loop review → executive reporting.</p><p>Addressed AI governance, security, responsible adoption, pilot economics and measurable success criteria.</p></details>
 <p class="capstone-note">Conceptual capstone; not a deployed production system or degree program.</p>
 </section>
+  <!-- Interactive demonstration of the MIT capstone concept. All data is fictional. -->
+
+<section class="panel" id="risk-intelligence-demo" aria-labelledby="risk-demo-title" style="border-top:3px solid var(--teal);">
+  <h2 class="panel-title" id="risk-demo-title">Program Health &amp; Risk Intelligence Demo</h2>
+  <p style="font-size:.85rem;line-height:1.5;">
+    Explore how program signals could support risk identification, intervention and executive decision-making.
+  </p>
+  <p style="font-size:.75rem;color:var(--muted);margin:6px 0 14px;">
+    Illustrative, rules-based prototype using fictional data. No live AI model, client data or automated decisions.
+  </p>
+  <details style="margin-top:10px;">
+    <summary>Try the interactive risk assessment (3 scenarios)</summary>
+  <label for="demo-scenario" style="display:block;font-size:.84rem;font-weight:700;margin-bottom:5px;">
+    Choose a program scenario
+  </label>
+  <select id="demo-scenario"
+    style="width:100%;font:inherit;font-size:.88rem;padding:9px 10px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:6px;">
+    <option value="dependency">Release dependency at risk</option>
+    <option value="budget">Forecast budget variance</option>
+    <option value="quality">Data quality and migration readiness</option>
+  </select>
+
+  <div id="demo-output" aria-live="polite"
+       style="background:#f3f8f9;border:1px solid #dce9eb;border-radius:8px;padding:13px;margin-top:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong style="font-size:.9rem;color:var(--navy);">Program risk assessment</strong>
+      <span id="demo-risk"
+        style="border-radius:5px;padding:4px 7px;font-size:.75rem;font-weight:750;"></span>
+    </div>
+    <dl style="margin:12px 0 0;font-size:.83rem;line-height:1.48;">
+      <dt style="font-weight:750;color:var(--ink);">Observed program signals</dt>
+      <dd id="demo-signal" style="margin:2px 0 10px;color:var(--muted);"></dd>
+      <dt style="font-weight:750;color:var(--ink);">Potential business impact</dt>
+      <dd id="demo-impact" style="margin:2px 0 10px;color:var(--muted);"></dd>
+      <dt style="font-weight:750;color:var(--ink);">Suggested leadership intervention</dt>
+      <dd id="demo-action" style="margin:2px 0 10px;color:var(--muted);"></dd>
+      <dt style="font-weight:750;color:var(--ink);">Success measure</dt>
+      <dd id="demo-measure" style="margin:2px 0 0;color:var(--muted);"></dd>
+    </dl>
+  </div>
+  <div style="margin-top:12px;">
+    <strong style="font-size:.84rem;color:var(--navy);">Human-in-the-loop governance</strong>
+    <p id="demo-review-status" role="status"
+       style="font-size:.82rem;line-height:1.4;margin:5px 0 9px;">
+      Awaiting review by the program owner. Nothing has been approved or implemented.
+    </p>
+    <button id="demo-review" type="button" class="btn btn-primary">
+      Simulate program-owner review
+    </button>
+  </div>
+  </details>
+</section>
+
+<script>
+(function () {
+  const root = document.getElementById("risk-intelligence-demo");
+  if (!root) return;
+
+  const scenarios = {
+    dependency: {
+      risk: "HIGH RISK",
+      tone: "#a33a2d",
+      background: "#fae9e5",
+      signal: "A dependent API is forecast 10 business days late; integration testing starts in 7 days.",
+      impact: "Critical-path delay could jeopardize release readiness and planned customer commitments.",
+      action: "Confirm dependency ownership, request a recovery plan, assess parallel testing and escalate schedule trade-offs through the steering committee.",
+      measure: "Agreed recovery milestone; critical dependency closed before the release-readiness gate."
+    },
+    budget: {
+      risk: "AT RISK",
+      tone: "#885711",
+      background: "#fff1d8",
+      signal: "Forecast cost is 12% over approved budget; two change requests remain unapproved.",
+      impact: "Reduced contingency and possible financial exposure if scope grows without approval.",
+      action: "Validate the estimate at completion with Finance; reconcile approved scope, prioritize changes and present funding or de-scope options for decision.",
+      measure: "Approved forecast baseline and change-control decision; cost variance monitored weekly."
+    },
+    quality: {
+      risk: "HIGH RISK",
+      tone: "#a33a2d",
+      background: "#fae9e5",
+      signal: "Migration reconciliation is 92% against a 99.5% readiness threshold; critical defects remain unresolved.",
+      impact: "Potential data integrity and business continuity risk if migration proceeds before controls are satisfied.",
+      action: "Engage data, security and business owners; validate defect severity, remediate exceptions, repeat reconciliation and hold the go/no-go review.",
+      measure: "Meet the agreed reconciliation threshold and obtain formal business and technical readiness sign-off."
+    }
+  };
+
+  const select = root.querySelector("#demo-scenario");
+  const risk = root.querySelector("#demo-risk");
+  const review = root.querySelector("#demo-review");
+  const status = root.querySelector("#demo-review-status");
+
+  function render() {
+    const scenario = scenarios[select.value];
+    risk.textContent = scenario.risk;
+    risk.style.color = scenario.tone;
+    risk.style.backgroundColor = scenario.background;
+    ["signal", "impact", "action", "measure"].forEach(function (field) {
+      root.querySelector("#demo-" + field).textContent = scenario[field];
+    });
+    review.disabled = false;
+    review.textContent = "Simulate program-owner review";
+    status.textContent = "Awaiting review by the program owner. Nothing has been approved or implemented.";
+  }
+
+  select.addEventListener("change", render);
+  review.addEventListener("click", function () {
+    status.textContent = "Demo review recorded. In an enterprise workflow, the program owner would validate evidence, assign accountability and route formal approvals. No real action was taken.";
+    review.textContent = "Review simulated";
+    review.disabled = true;
+  });
+  render();
+})();
+</script>
 <section class="panel" id="expertise">
 <h2 class="panel-title">Core expertise</h2>
 <div class="skill-list">
